@@ -242,6 +242,7 @@ func include(callingFile string) relativeIncludeFunc {
 		}
 
 		t := template.New(includedFile)
+		t.Option(fmt.Sprintf("missingkey=%s", Missing))
 		t.Delims(delims[0], delims[1])
 		t.Funcs(FuncMap(includedFile))
 
@@ -268,7 +269,7 @@ func include(callingFile string) relativeIncludeFunc {
 		err = tmpl.Execute(&output, ctx)
 
 		if err != nil {
-			if Strict {
+			if Strict || Missing == "error" {
 				panic(fmt.Errorf("render template error, caused:\n\n   %v\n", err))
 			}
 			return ""
